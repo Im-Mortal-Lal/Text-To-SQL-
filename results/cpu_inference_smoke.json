@@ -1,0 +1,44 @@
+{
+  "smoke_test": true,
+  "not_resume_metric": true,
+  "what": "CPU inference smoke test",
+  "note": "A few greedy generations on CPU to show the prompt runs. Not Spider dev accuracy and not a fine-tuned model.",
+  "date_utc": "2026-12-16T15:06:45+00:00",
+  "command": "/agent/repos/tmp-7ac3e42412a62b30/src/text2sql/cpu_smoke.py --spider-dir data/spider --limit 2 --max-new-tokens 32 --output results/cpu_inference_smoke.json",
+  "hardware": {
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cpu_count": 4,
+    "gpu": null
+  },
+  "prompt_version": "spider-schema-v1",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "limit": 2,
+  "max_new_tokens": 32,
+  "measured": true,
+  "n": 2,
+  "generations": [
+    {
+      "index": 0,
+      "db_id": "concert_singer",
+      "question": "How many singers do we have?",
+      "gold_sql": "SELECT count(*) FROM singer",
+      "pred_text": "SELECT COUNT(DISTINCT Singer_ID) FROM singer",
+      "pred_sql": "SELECT COUNT(DISTINCT Singer_ID) FROM singer",
+      "execution_match": true,
+      "exact_match": false
+    },
+    {
+      "index": 1,
+      "db_id": "concert_singer",
+      "question": "What is the total number of singers?",
+      "gold_sql": "SELECT count(*) FROM singer",
+      "pred_text": "SELECT COUNT(DISTINCT Singer_ID) FROM singer",
+      "pred_sql": "SELECT COUNT(DISTINCT Singer_ID) FROM singer",
+      "execution_match": true,
+      "exact_match": false
+    }
+  ],
+  "execution_matches_in_smoke_sample": 2
+}

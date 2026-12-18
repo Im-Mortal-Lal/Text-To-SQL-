@@ -1,0 +1,37 @@
+{
+  "measured": true,
+  "what": "spider hardness label counts",
+  "not_model_accuracy": true,
+  "date_utc": "2026-12-16T14:58:43+00:00",
+  "command": "/agent/repos/tmp-7ac3e42412a62b30/src/text2sql/check_hardness.py --spider-dir data/spider --official /tmp/spider_evaluation.py --output results/hardness_check.json",
+  "hardware": {
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cpu_count": 4,
+    "gpu": null
+  },
+  "splits": {
+    "train": {
+      "n": 7000,
+      "counts": {
+        "easy": 1694,
+        "medium": 2777,
+        "hard": 1461,
+        "extra": 1068
+      },
+      "mismatches_vs_official": 0
+    },
+    "dev": {
+      "n": 1034,
+      "counts": {
+        "easy": 248,
+        "medium": 446,
+        "hard": 174,
+        "extra": 166
+      },
+      "mismatches_vs_official": 0
+    }
+  },
+  "official_evaluator": "/tmp/spider_evaluation.py"
+}

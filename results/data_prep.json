@@ -1,0 +1,74 @@
+{
+  "measured": true,
+  "what": "spider chat-format data preparation counts",
+  "not_model_accuracy": true,
+  "date_utc": "2026-12-16T15:06:34+00:00",
+  "command": "/agent/repos/tmp-7ac3e42412a62b30/src/text2sql/prepare_data.py --spider-dir data/spider --out-dir data/processed --tokenizer Qwen/Qwen2.5-1.5B-Instruct --stats-out results/data_prep.json",
+  "hardware": {
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cpu_count": 4,
+    "gpu": null
+  },
+  "prompt_version": "spider-schema-v1",
+  "include_train_others": false,
+  "train_spider": {
+    "split": "train",
+    "n_examples": 7000,
+    "n_databases": 140,
+    "n_missing_db": 0,
+    "n_empty_schema": 0,
+    "hardness": {
+      "easy": 1694,
+      "medium": 2777,
+      "hard": 1461,
+      "extra": 1068
+    }
+  },
+  "train_others": null,
+  "train_examples_written": 7000,
+  "dev": {
+    "split": "dev",
+    "n_examples": 1034,
+    "n_databases": 20,
+    "n_missing_db": 0,
+    "n_empty_schema": 0,
+    "hardness": {
+      "easy": 248,
+      "medium": 446,
+      "hard": 174,
+      "extra": 166
+    }
+  },
+  "paths": {
+    "train": "data/processed/train.jsonl",
+    "dev": "data/processed/dev.jsonl"
+  },
+  "token_lengths": {
+    "train": {
+      "tokenizer": "Qwen/Qwen2.5-1.5B-Instruct",
+      "n": 7000,
+      "min": 169,
+      "p50": 408,
+      "p90": 1131,
+      "p95": 1365,
+      "p99": 2215,
+      "max": 2352,
+      "n_over_2048": 82,
+      "n_over_4096": 0
+    },
+    "dev_prompt_only": {
+      "tokenizer": "Qwen/Qwen2.5-1.5B-Instruct",
+      "n": 1034,
+      "min": 186,
+      "p50": 322,
+      "p90": 745,
+      "p95": 925,
+      "p99": 934,
+      "max": 947,
+      "n_over_2048": 0,
+      "n_over_4096": 0
+    }
+  }
+}

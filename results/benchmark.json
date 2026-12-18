@@ -1,0 +1,20 @@
+{
+  "measured": false,
+  "what": "vLLM benchmark",
+  "reason": "Benchmark did not reach the server: <urlopen error [Errno 111] Connection refused>",
+  "date_utc": "2026-12-16T15:03:32+00:00",
+  "command": "/agent/repos/tmp-7ac3e42412a62b30/src/text2sql/benchmark_api.py --base-url http://127.0.0.1:8000/v1 --model Qwen/Qwen2.5-1.5B-Instruct --num-requests 4 --output results/benchmark.json",
+  "hardware": {
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cpu_count": 4,
+    "gpu": null
+  },
+  "base_url": "http://127.0.0.1:8000/v1",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "num_requests": 4,
+  "concurrency": 1,
+  "tokens_per_second": null,
+  "latency_p50_ms": null
+}

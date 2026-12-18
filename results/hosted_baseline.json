@@ -1,0 +1,19 @@
+{
+  "measured": false,
+  "reason": "OPENAI_API_KEY is not set. The hosted baseline was not called and has no score.",
+  "date_utc": "2026-12-16T15:03:32+00:00",
+  "command": "/agent/repos/tmp-7ac3e42412a62b30/src/text2sql/eval_harness.py --spider-dir data/spider --split dev --backend openai --model gpt-4o-mini --limit 20 --output results/hosted_baseline.json",
+  "hardware": {
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cpu_count": 4,
+    "gpu": null
+  },
+  "prompt_version": "spider-schema-v1",
+  "what": "hosted baseline",
+  "backend": "openai",
+  "model": "gpt-4o-mini",
+  "metric": "execution_accuracy",
+  "execution_accuracy": null
+}

@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments and secrets
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Jupyter / Colab
+.ipynb_checkpoints/
+
+# Experiment tracking and training / serving outputs
+wandb/
+outputs/
+checkpoints/
+
+# Model weights (publish these on the Hugging Face Hub, not in git)
+*.safetensors
+*.bin
+*.pt
+*.gguf
+
+# Data: Spider is downloaded, processed JSONL is rebuilt by prepare_data
+data/raw/
+data/spider
+data/spider/
+data/spider.zip
+data/processed/
+*.sqlite
+*.sqlite-journal
+
+# Archives
+*.zip
+*.tar.gz
+
+# Per-example prediction dumps (the summary files results/*.json stay tracked)
+results/*.predictions.jsonl
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

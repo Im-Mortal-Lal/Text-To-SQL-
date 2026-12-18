@@ -1,0 +1,23 @@
+{
+  "id": "train-0",
+  "split": "train",
+  "db_id": "department_management",
+  "question": "How many heads of the departments are older than 56 ?",
+  "sql": "SELECT count(*) FROM head WHERE age  >  56",
+  "hardness": "easy",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a text-to-SQL translator for SQLite. You are given a database schema and a question. Write one SQLite query that answers the question. Use only tables and columns from the schema. Return only the SQL query, with no explanation and no markdown."
+    },
+    {
+      "role": "user",
+      "content": "Database: department_management\n\nSchema:\nCREATE TABLE \"department\" (\n\"Department_ID\" int,\n\"Name\" text,\n\"Creation\" text,\n\"Ranking\" int,\n\"Budget_in_Billions\" real,\n\"Num_Employees\" real,\nPRIMARY KEY (\"Department_ID\")\n);\n\nCREATE TABLE \"head\" (\n\"head_ID\" int,\n\"name\" text,\n\"born_state\" text,\n\"age\" real,\nPRIMARY KEY (\"head_ID\")\n);\n\nCREATE TABLE \"management\" (\n\"department_ID\" int,\n\"head_ID\" int,\n\"temporary_acting\" text,\nPRIMARY KEY (\"Department_ID\",\"head_ID\"),\nFOREIGN KEY (\"Department_ID\") REFERENCES `department`(\"Department_ID\"),\nFOREIGN KEY (\"head_ID\") REFERENCES `head`(\"head_ID\")\n);\n\nQuestion: How many heads of the departments are older than 56 ?\n\nSQL:"
+    },
+    {
+      "role": "assistant",
+      "content": "SELECT count(*) FROM head WHERE age  >  56"
+    }
+  ],
+  "prompt_version": "spider-schema-v1"
+}

@@ -1,0 +1,15 @@
+{
+  "measured": true,
+  "what": "CUDA GPU check",
+  "gpu_visible": false,
+  "reason": "No NVIDIA GPU is visible (nvidia-smi is missing or returned nothing). Training, model eval, and vLLM were not started.",
+  "date_utc": "2026-12-16T15:01:39+00:00",
+  "command": "/agent/repos/tmp-7ac3e42412a62b30/src/text2sql/gpu_check.py --output results/gpu_check.json",
+  "hardware": {
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cpu_count": 4,
+    "gpu": null
+  }
+}

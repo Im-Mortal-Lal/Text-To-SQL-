@@ -1,0 +1,42 @@
+# QLoRA recipe for Qwen/Qwen2.5-1.5B-Instruct on Spider train_spider.json.
+# These are the hyperparameters the training script will use. They are not results.
+# Loss, execution accuracy, and serving numbers stay unmeasured until a GPU run
+# writes a summary JSON.
+
+model_name: Qwen/Qwen2.5-1.5B-Instruct
+train_jsonl: data/processed/train.jsonl
+output_dir: outputs/qlora
+
+num_train_epochs: 1
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+learning_rate: 0.0002
+lr_scheduler_type: cosine
+# Converted to warmup_steps when training starts: round(ratio * optimizer steps).
+# This transformers build accepts warmup_steps and not warmup_ratio.
+warmup_ratio: 0.03
+weight_decay: 0.0
+max_seq_length: 4096
+logging_steps: 10
+save_strategy: epoch
+seed: 42
+
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+
+load_in_4bit: true
+bnb_4bit_quant_type: nf4
+bnb_4bit_use_double_quant: true
+assistant_only_loss: true
+packing: false
+optim: paged_adamw_8bit
+gradient_checkpointing: true

@@ -1,0 +1,10 @@
+# Core data prep, the eval harness, and tests use the Python standard library.
+# Install the package in editable mode, then add the extra you need:
+#
+#   pip install -e ".[dev]"          # pytest
+#   pip install -e ".[train]"        # QLoRA on a CUDA GPU; do not replace Colab's torch
+#   pip install -e ".[serve]"        # vLLM server
+#   pip install -e ".[openai]"       # hosted baseline client
+#   pip install gdown                # Spider zip download
+#
+-e ".[dev]"
